@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0B0F17</color>
+    <color name="dropdown_bg">#F2141A24</color>
+    <color name="text">#E8ECF5</color>
+    <color name="muted">#8A93A6</color>
+    <color name="accent">#7C5CFF</color>
+    <color name="green">#3DDC97</color>
+    <color name="amber">#FFB547</color>
+    <color name="red">#FF5C7A</color>
+</resources>
