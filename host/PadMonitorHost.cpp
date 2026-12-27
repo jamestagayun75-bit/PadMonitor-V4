@@ -48,17 +48,21 @@
 using Microsoft::WRL::ComPtr;
 using namespace std::chrono_literals;
 
-#ifndef D3D11_BIND_VIDEO_ENCODER
-#define D3D11_BIND_VIDEO_ENCODER 0x2000
+// D3D11_BIND_VIDEO_ENCODER is an enum value in the Windows SDK, not a macro.
+// #ifndef therefore does not detect it; the correct SDK value is 0x400.
+#ifndef PADMONITOR_D3D11_BIND_VIDEO_ENCODER_VALUE
+#define PADMONITOR_D3D11_BIND_VIDEO_ENCODER_VALUE 0x400
 #endif
+#undef D3D11_BIND_VIDEO_ENCODER
+#define D3D11_BIND_VIDEO_ENCODER PADMONITOR_D3D11_BIND_VIDEO_ENCODER_VALUE
 
 #define LOG_ERR(msg, hr) std::cerr << "[ERR] " << (msg) << " (0x" << std::hex << (hr) << std::dec << ")\n"
 
 struct Options {
-    UINT width = 2560;
-    UINT height = 1600;
-    UINT fps = 120;
-    UINT bitrateKbps = 40000;
+    UINT width = 1280;
+    UINT height = 800;
+    UINT fps = 60;
+    UINT bitrateKbps = 8000;
     std::string encoder = "auto";  // nvenc | intel | auto
     int outputIndex = -1;          // -1 = auto-detect the extra (non-primary) display
     uint16_t port = 27183;
@@ -191,7 +195,9 @@ static bool CreateEncoder(const std::string& pref, ComPtr<IMFTransform>& out) {
         int score = -1;
         if (pref == "nvenc") score = isNv ? 10 : -1;
         else if (pref == "intel") score = isIntel ? 10 : -1;
-        else score = isNv ? 9 : (isIntel ? 8 : 1);
+        // The virtual display is commonly hosted by Intel UHD on hybrid laptops.
+        // Prefer Quick Sync so the encoder and capture device use the same GPU.
+        else score = isIntel ? 9 : (isNv ? 8 : 1);
 
         std::wcout << L"  encoder candidate: " << name << L"\n";
         if (score >= 0 && score > bestScore) {

@@ -14,7 +14,7 @@ Setup installs everything else for you.
 
 ## Step 3: Use it (every time)
 1. Open **Pad Monitor** on the Pad.
-2. Double-click **start.bat** on the laptop, press Enter for the default (2560x1600 at 120 Hz, NVIDIA).
+2. Double-click **start.bat** on the laptop, press Enter for the recommended default (1280x800 at 60 Hz, Auto/Intel-first).
 3. Drag windows onto the Pad's screen.
 
 ## Changing the mode or encoder
@@ -23,4 +23,4 @@ Run **start.bat** and type 2, 3 or 4 at the mode prompt (60 Hz or smaller) or 2 
 ## If something goes wrong
 - **Pad not found:** check the cable, unlock the Pad, and run Setup.bat again.
 - **No second screen:** make sure the driver is installed and the display is set to Extend, then reconnect the cable.
-- **Stutter at 120 Hz:** choose the 60 Hz mode, or the Intel encoder.
+- **Stutter at 120 Hz:** choose the 60 Hz mode, or select Intel Quick Sync. On hybrid laptops where the virtual display is attached to Intel UHD, Quick Sync is preferred because it uses the same GPU as capture.
